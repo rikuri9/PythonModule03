@@ -16,6 +16,7 @@ def main() -> None:
     else:
         print("No arguments provided!")
     print(f"Total arguments: {argc}")
+    print()
 
 
 if __name__ == "__main__":

@@ -22,6 +22,7 @@ def main() -> None:
         print(f"High score: {max(numbers_list)}")
         print(f"Low score: {min(numbers_list)}")
         print(f"Score range: {max(numbers_list) - min(numbers_list)}")
+    print()
 
 
 if __name__ == "__main__":
