@@ -32,14 +32,18 @@ def main() -> None:
     for data in argv[1:]:
         try:
             parts: list[str] = data.split(":")
-            name, qty = parts
+            name, qty_str = parts
+            qty = int(qty_str)
+            if name == "":
+                print("Enter the name of the item")
+                continue
             if name in inventory.keys():
                 print(f"Redundant item '{name}' - discarding")
                 continue
-            if int(qty) <= 0:
+            if qty <= 0:
                 print(f"'{name}' can't be added to your inventory")
                 continue
-            inventory[name] = int(qty)
+            inventory[name] = qty
         except ValueError as e:
             if len(parts) != 2:
                 print(f"Error - invalid parameter '{data}'")
@@ -54,10 +58,11 @@ def main() -> None:
     for key in inventory.keys():
         scope_of_use = round((100 * inventory[key] / denominator), 1)
         print(f"Item {key} represents {scope_of_use}%")
-    most_key, most_value = get_most(inventory)
-    least_key, least_value = get_least(inventory)
-    print(f"Item most abundant: {most_key} with quantity {most_value}")
-    print(f"Item least abundant: {least_key} with quantity {least_value}")
+    if len(inventory) > 0:
+        most_key, most_value = get_most(inventory)
+        least_key, least_value = get_least(inventory)
+        print(f"Item most abundant: {most_key} with quantity {most_value}")
+        print(f"Item least abundant: {least_key} with quantity {least_value}")
     inventory.update({'magic_item': 1})
     print(f"Updated inventory: {inventory}")
 

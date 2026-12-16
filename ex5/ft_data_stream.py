@@ -22,9 +22,9 @@ actions = [
 
 
 def gen_event() -> typing.Generator[tuple[str, str], None, None]:
-    player = random.choice(players)
-    action = random.choice(actions)
     while True:
+        player = random.choice(players)
+        action = random.choice(actions)
         yield player, action
 
 
