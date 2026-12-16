@@ -1,32 +1,19 @@
 import math
 
 
-def ft_split(text: str, sep: str) -> list[str]:
-    words = []
-    word = ""
-    for c in text:
-        if c == sep:
-            words += [word]
-            word = ""
-        else:
-            word += c
-    words += [word]
-    return words
-
-
 def get_player_pos() -> tuple[float, float, float]:
     while True:
         text: str = input(
             "Enter new coordinates as floats in format 'x,y,z': "
         )
         try:
-            pos: list[str] = ft_split(text, ",")
+            x_str, y_str, z_str = text.split(",")
         except ValueError:
             print("Invalid syntax")
             continue
         lst = []
         try:
-            for p in pos:
+            for p in [x_str, y_str, z_str]:
                 lst += [float(p)]
         except ValueError as e:
             print(f"Error on parameter '{p}': {e}")

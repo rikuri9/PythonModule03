@@ -1,19 +1,6 @@
 import sys
 
 
-def ft_split(text: str, sep: str) -> list[str]:
-    words = []
-    word = ""
-    for c in text:
-        if c == sep:
-            words += [word]
-            word = ""
-        else:
-            word += c
-    words += [word]
-    return words
-
-
 def get_most(inventory: dict[str, int]) -> tuple[str, int]:
     most_key = ""
     most_value = 0
@@ -42,29 +29,30 @@ def main() -> None:
     print("=== Inventory System Analysis ===")
     argv: list[str] = sys.argv
     inventory: dict[str, int] = {}
-    item_list: list[str] = []
     for data in argv[1:]:
         try:
-            parts: list[str] = ft_split(data, ":")
+            parts: list[str] = data.split(":")
             name, qty = parts
             if name in inventory.keys():
                 print(f"Redundant item '{name}' - discarding")
                 continue
+            if int(qty) <= 0:
+                print(f"'{name}' can't be added to your inventory")
+                continue
             inventory[name] = int(qty)
-            item_list += [name]
         except ValueError as e:
             if len(parts) != 2:
                 print(f"Error - invalid parameter '{data}'")
             else:
                 print(f"Quantity error for '{name}': {e}")
             continue
-
     print(f"Got inventory: {inventory}")
-    print(f"Item list: {item_list}")
+    print(f"Item list: {list(inventory.keys())}")
     print(f"Total quantity of the {len(inventory.keys())} "
           f"items: {sum(inventory.values())}")
+    denominator = sum(inventory.values())
     for key in inventory.keys():
-        scope_of_use = round(100 * inventory[key] / sum(inventory.values()), 1)
+        scope_of_use = round((100 * inventory[key] / denominator), 1)
         print(f"Item {key} represents {scope_of_use}%")
     most_key, most_value = get_most(inventory)
     least_key, least_value = get_least(inventory)

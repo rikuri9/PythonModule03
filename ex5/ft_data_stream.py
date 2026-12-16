@@ -21,42 +21,32 @@ actions = [
 ]
 
 
-def ft_remove_one(
-    event_list: list[tuple[str, str]], target: tuple[str, str]
-) -> list[tuple[str, str]]:
-    result: list[tuple[str, str]] = []
-    removed = False
-    for event in event_list:
-        if event == target and not removed:
-            removed = True
-        else:
-            result += [event]
-    return result
-
-
-def gen_event() -> tuple[str, str]:
+def gen_event() -> typing.Generator[tuple[str, str], None, None]:
     player = random.choice(players)
     action = random.choice(actions)
-    return player, action
+    while True:
+        yield player, action
 
 
 def consume_event(
     event_list: list[tuple[str, str]]
 ) -> typing.Generator[tuple[str, str], None, None]:
     while event_list:
-        event = random.choice(event_list)
-        event_list[:] = ft_remove_one(event_list, event)
+        i = random.randrange(len(event_list))
+        event = event_list[i]
+        event_list[i:i + 1] = []
         yield event
 
 
 def main() -> None:
     print("=== Game Data Stream Processor ===")
+    stream = gen_event()
     for i in range(1000):
-        player, action = gen_event()
+        player, action = next(stream)
         print(f"Event {i}: Player {player} did action {action}")
     event_list: list[tuple[str, str]] = []
     for _ in range(10):
-        event_list += [gen_event()]
+        event_list += [next(stream)]
     print(f"Built list of 10 events: {event_list}")
     for event in consume_event(event_list):
         print(f"Got event from list: {event}")

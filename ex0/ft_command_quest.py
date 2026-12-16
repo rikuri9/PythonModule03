@@ -7,10 +7,10 @@ def main() -> None:
     print("=== Command Quest ===")
     print(f"Program name: {args[0]}")
     if argc > 1:
-        print(f"Arguments recieved: {argc - 1}")
+        print(f"Arguments received: {argc - 1}")
         i: int = 1
         for argument in args[1:]:
-            print(f"Arguments {i}: {argument}")
+            print(f"Argument {i}: {argument}")
             i += 1
     else:
         print("No arguments provided!")
