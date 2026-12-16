@@ -7,7 +7,7 @@ def main() -> None:
     numbers_list: list[int] = []
     for arg in args[1:]:
         try:
-            numbers_list.append(int(arg))
+            numbers_list += [int(arg)]
         except ValueError:
             print(f"Invalid parameter: '{arg}'")
     players = len(numbers_list)

@@ -1,22 +1,37 @@
 import math
 
 
+def ft_split(text: str, sep: str) -> list[str]:
+    words = []
+    word = ""
+    for c in text:
+        if c == sep:
+            words += [word]
+            word = ""
+        else:
+            word += c
+    words += [word]
+    return words
+
+
 def get_player_pos() -> tuple[float, float, float]:
     while True:
-        pos: str = input("Enter new coordinates as floats in format 'x,y,z': ")
+        text: str = input(
+            "Enter new coordinates as floats in format 'x,y,z': "
+        )
         try:
-            x_str, y_str, z_str = pos.split(",")
+            pos: list[str] = ft_split(text, ",")
         except ValueError:
             print("Invalid syntax")
             continue
         lst = []
         try:
-            for p in [x_str, y_str, z_str]:
-                lst.append(float(p))
+            for p in pos:
+                lst += [float(p)]
         except ValueError as e:
             print(f"Error on parameter '{p}': {e}")
             continue
-        return (lst[0], lst[1], lst[2])
+        return lst[0], lst[1], lst[2]
 
 
 def get_distance(pos1: tuple[float, float, float],

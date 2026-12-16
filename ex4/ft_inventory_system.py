@@ -1,6 +1,19 @@
 import sys
 
 
+def ft_split(text: str, sep: str) -> list[str]:
+    words = []
+    word = ""
+    for c in text:
+        if c == sep:
+            words += [word]
+            word = ""
+        else:
+            word += c
+    words += [word]
+    return words
+
+
 def get_most(inventory: dict[str, int]) -> tuple[str, int]:
     most_key = ""
     most_value = 0
@@ -32,13 +45,13 @@ def main() -> None:
     item_list: list[str] = []
     for data in argv[1:]:
         try:
-            parts: list[str] = data.split(":")
+            parts: list[str] = ft_split(data, ":")
             name, qty = parts
             if name in inventory.keys():
                 print(f"Redundant item '{name}' - discarding")
                 continue
             inventory[name] = int(qty)
-            item_list.append(name)
+            item_list += [name]
         except ValueError as e:
             if len(parts) != 2:
                 print(f"Error - invalid parameter '{data}'")

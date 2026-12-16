@@ -1,7 +1,7 @@
 import random
 
 
-all_achievement = [
+ALL_ACHIEVEMENTS = [
     'Crafting Genius',
     'Strategist',
     'World Savior',
@@ -19,7 +19,7 @@ all_achievement = [
 
 
 def gen_player_achievements() -> set[str]:
-    return set(random.sample(all_achievement, k=random.randint(6, 7)))
+    return set(random.sample(ALL_ACHIEVEMENTS, k=random.randint(6, 7)))
 
 
 def main() -> None:
@@ -29,9 +29,9 @@ def main() -> None:
     names: list[str] = ["Alice", "Bob", "Charlie", "Dylan"]
     players: list[tuple[str, set[str]]] = []
     for name in names:
-        players.append((name, gen_player_achievements()))
+        players += [(name, gen_player_achievements())]
     distinct: set[str] = set()
-    common: set[str] = set(all_achievement)
+    common: set[str] = set(ALL_ACHIEVEMENTS)
     for name, achievements in players:
         print(f"Player {name}: {achievements}")
         distinct = distinct.union(achievements)
@@ -54,7 +54,7 @@ def main() -> None:
     print()
 
     for name, achievements in players:
-        missing = set(all_achievement).difference(achievements)
+        missing = set(ALL_ACHIEVEMENTS).difference(achievements)
         print(f"{name} is missing: {missing}")
 
 

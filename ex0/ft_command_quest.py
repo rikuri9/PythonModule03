@@ -4,7 +4,6 @@ import sys
 def main() -> None:
     args: list[str] = sys.argv
     argc: int = len(args)
-
     print("=== Command Quest ===")
     print(f"Program name: {args[0]}")
     if argc > 1:
